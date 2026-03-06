@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgroSense AI | Full Soil to Fertilizer Pipeline</title>
+
+<meta name="description" content="Upload soil image and field metrics to predict soil type, crop recommendation, and fertilizer ranking.">
+<meta name="theme-color" content="#0b1c17">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="bg-overlay" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
+
+<main class="app-shell">
+
+<header class="glass hero fade-up">
+<div class="brand-wrap">
+<div class="logo-orb"><span class="plant">AI</span></div>
+<div>
+<h1>AgroSense AI</h1>
+<p>Soil image + field data -> crop prediction -> fertilizer recommendation</p>
+</div>
+</div>
+
+<div class="hint-row">
+<div class="hint-pill">Image-based soil prediction</div>
+<div class="hint-pill">Rule-based crop recommendation</div>
+<div class="hint-pill">XGBoost fertilizer ranking</div>
+</div>
+</header>
+
+<section class="glass panel fade-up delay-1">
+<div class="panel-head">
+<h2>Field Input</h2>
+<p>Provide notebook-aligned inputs to run the full prediction pipeline.</p>
+</div>
+
+<form id="predict-form" novalidate>
+<div class="field-grid">
+
+<div class="field file-field full-span">
+<label class="static-label" for="image">Soil Image</label>
+<input type="file" id="image" name="image" accept="image/*" required>
+<small class="file-help">Upload a clear soil surface image.</small>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="N" name="N" step="0.1" min="0" max="300" placeholder=" " required>
+<label for="N">Nitrogen (N)</label>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="P" name="P" step="0.1" min="0" max="300" placeholder=" " required>
+<label for="P">Phosphorous (P)</label>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="K" name="K" step="0.1" min="0" max="300" placeholder=" " required>
+<label for="K">Potassium (K)</label>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="temperature" name="temperature" step="0.1" min="-10" max="65" placeholder=" " required>
+<label for="temperature">Temperature (deg C)</label>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="humidity" name="humidity" step="0.1" min="0" max="100" placeholder=" " required>
+<label for="humidity">Humidity (%)</label>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="moisture" name="moisture" step="0.1" min="0" max="100" placeholder=" " required>
+<label for="moisture">Soil Moisture (%)</label>
+<small class="error"></small>
+</div>
+
+<div class="field">
+<input type="number" id="pH" name="pH" step="0.1" min="0" max="14" placeholder=" " required>
+<label for="pH">pH</label>
+<small class="error"></small>
+</div>
+
+<div class="field full-span">
+<input type="number" id="rainfall" name="rainfall" step="0.1" min="0" max="2000" placeholder=" " required>
+<label for="rainfall">Rainfall (mm)</label>
+<small class="error"></small>
+</div>
+
+</div>
+
+<button type="submit" class="predict-btn" id="predict-btn">
+<span class="btn-text">Run Full Prediction</span>
+</button>
+</form>
+</section>
+
+<section class="glass panel result-panel fade-up delay-2">
+<div class="panel-head">
+<h2>Prediction Result</h2>
+<p id="result-caption">Pipeline output will appear here after prediction.</p>
+</div>
+
+<div class="loader-wrap hidden" id="loader-wrap">
+<div class="ai-loader"></div>
+<p>Analyzing image and field data...</p>
+</div>
+
+<div class="result-stack hidden" id="result-stack">
+
+<article class="result-block">
+<h3>Predicted Soil Type</h3>
+<div class="chip-list" id="soil-chip-list"></div>
+</article>
+
+<article class="result-block">
+<h3>Recommended Crops</h3>
+<div class="chip-list" id="crops-chip-list"></div>
+</article>
+
+<article class="result-block">
+<h3>Recommended Fertilizers</h3>
+<div class="chip-list" id="fertilizers-chip-list"></div>
+</article>
+
+<p class="result-footer" id="result-footer"></p>
+
+</div>
+</section>
+
+<footer class="fade-up delay-2" style="text-align:center;opacity:.7;font-size:.85rem;margin-top:20px">
+AgroSense AI
+</footer>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+
+</html>
